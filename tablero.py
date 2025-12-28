@@ -19,12 +19,12 @@ class Tablero:
         return self.celdas_llenas == TAMANO_TABLERO * TAMANO_TABLERO
 
     def dibujar(self, pantalla):
-        # 1. Dibujar líneas de la cuadrícula
+        # Dibujar líneas de la cuadrícula
         for i in range(1, TAMANO_TABLERO):
             pygame.draw.line(pantalla, GRIS, (0, i * TAMANO_CELDA), (ANCHO_PANTALLA, i * TAMANO_CELDA), GROSOR_LINEA)
             pygame.draw.line(pantalla, GRIS, (i * TAMANO_CELDA, 0), (i * TAMANO_CELDA, ALTO_PANTALLA), GROSOR_LINEA)
 
-        # 2. Dibujar las figuras (X y O)
+        # Dibujar las figuras (X y O)
         for fila in range(TAMANO_TABLERO):
             for col in range(TAMANO_TABLERO):
                 if self.grid[fila][col] == 1:
@@ -32,11 +32,9 @@ class Tablero:
                 elif self.grid[fila][col] == 2:
                     self._dibujar_o(pantalla, col, fila)
 
-        # 3. --- DIBUJAR LA LÍNEA DE VICTORIA ---
-        # Solo entra aquí si 'self.linea_ganadora' tiene datos (no es None)
+        # 3. DIBUJAR LA LÍNEA DE VICTORIA
         if self.linea_ganadora:
             inicio, fin = self.linea_ganadora
-            # Dibuja una línea encima de todo lo demás
             pygame.draw.line(pantalla, AMARILLO, inicio, fin, GROSOR_GANADOR)
 
     def _dibujar_x(self, pantalla, col, fila):
@@ -54,9 +52,7 @@ class Tablero:
         radio = TAMANO_CELDA // 3
         pygame.draw.circle(pantalla, ROJO, centro, radio, GROSOR_FIGURA)
 
-    # ---------------------------------------------------------
     # LÓGICA PARA DETECTAR Y CALCULAR LA LÍNEA
-    # ---------------------------------------------------------
     def verificar_victoria(self, jugador):
         direcciones = [
             (0, 1),  # Horizontal
@@ -73,7 +69,7 @@ class Tablero:
                         # Si la recursividad confirma 3 en raya...
                         if self._verificar_recursivo(fila, col, d_fila, d_col, 1, jugador):
                             
-                            # --- CÁLCULO MATEMÁTICO DE LA LÍNEA ---
+                            # CÁLCULO MATEMÁTICO DE LA LÍNEA
                             # Punto A (Inicio): Centro de la celda actual
                             x_ini = col * TAMANO_CELDA + TAMANO_CELDA // 2
                             y_ini = fila * TAMANO_CELDA + TAMANO_CELDA // 2
